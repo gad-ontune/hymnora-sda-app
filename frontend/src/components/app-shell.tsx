@@ -195,6 +195,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
+      {/* Keyboard readers can jump the rail and header instead of tabbing
+          through every link before the page they came for. */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-surface focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-soft"
+      >
+        Skip to content
+      </a>
       {/* `fixed`, and nothing else: `relative` and `fixed` on one element cancel
           out — the stylesheet emits `.relative` after `.fixed`, so the rail was
           falling into page flow while the content column still reserved its
@@ -235,7 +243,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="lg:pl-[252px]">
-        <header className="sticky top-0 z-30 flex h-[72px] items-center border-b border-line/80 bg-canvas/92 px-4 backdrop-blur-xl sm:px-6 lg:h-[86px] lg:px-8 xl:px-10">
+        <header className="sticky top-0 z-30 flex h-[72px] items-center border-b border-line/60 bg-canvas/92 px-4 shadow-lift backdrop-blur-xl sm:px-6 lg:h-[86px] lg:px-8 xl:px-10">
           <button
             type="button"
             onClick={() => setMenuPath(pathname)}
@@ -287,13 +295,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Only clears the mobile nav bar now that the player dock is gone. */}
-        <main className="min-h-[calc(100vh-86px)] px-4 pb-24 pt-5 sm:px-6 sm:pt-7 lg:px-8 lg:pb-12 xl:px-10">{children}</main>
+        <main id="main-content" className="min-h-[calc(100vh-86px)] px-4 pb-24 pt-5 sm:px-6 sm:pt-7 lg:px-8 lg:pb-12 xl:px-10">{children}</main>
       </div>
 
       <RemindersModal open={remindersOpen} onClose={() => setRemindersOpen(false)} />
       <MobileMenu open={menuOpen} onClose={() => setMenuPath(null)} pathname={pathname} />
       <MiniPlayer pathname={pathname} />
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid h-[68px] grid-cols-5 border-t border-line bg-surface/96 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden" aria-label={t("aria.mobileNav")}>
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid h-[68px] grid-cols-5 border-t border-line/60 bg-surface/96 px-2 pb-[env(safe-area-inset-bottom)] shadow-player backdrop-blur-xl lg:hidden" aria-label={t("aria.mobileNav")}>
         {mobileNav.map((item) => {
           const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
           const Icon = item.icon;

@@ -28,6 +28,10 @@ export type CrudOptions<TCreate extends z.ZodType, TUpdate extends z.ZodType> = 
 export function attachCrud<TCreate extends z.ZodType, TUpdate extends z.ZodType>(options: CrudOptions<TCreate, TUpdate>): void {
   const { router, path, createSchema, updateSchema, create, update, remove, restore } = options;
   const paramsSchema = z.object({ id: idSchema });
+  // A collection mounted at "/" must not produce "//:id": Express 5 treats the
+  // double slash as two path segments, so the route silently never matches and
+  // every editor PATCH/DELETE came back "Route ... not found".
+  const itemPath = path === "/" ? "/:id" : `${path.replace(/\/$/, "")}/:id`;
 
   router.post(
     path,
@@ -40,7 +44,7 @@ export function attachCrud<TCreate extends z.ZodType, TUpdate extends z.ZodType>
   );
 
   router.patch(
-    `${path}/:id`,
+    itemPath,
     requireEditor,
     writeLimiter,
     validateParams(paramsSchema),
@@ -51,7 +55,7 @@ export function attachCrud<TCreate extends z.ZodType, TUpdate extends z.ZodType>
   );
 
   router.delete(
-    `${path}/:id`,
+    itemPath,
     requireEditor,
     writeLimiter,
     validateParams(paramsSchema),
@@ -63,7 +67,7 @@ export function attachCrud<TCreate extends z.ZodType, TUpdate extends z.ZodType>
 
   if (restore) {
     router.post(
-      `${path}/:id/restore`,
+      `${itemPath}/restore`,
       requireEditor,
       writeLimiter,
       validateParams(paramsSchema),

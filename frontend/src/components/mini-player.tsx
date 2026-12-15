@@ -175,7 +175,7 @@ function PlayerBar({
         colours the progress line runs through, so the two read as one object
         rather than a coloured line sitting on a grey panel.
       */}
-      <div className="relative border-t border-line/70 bg-[linear-gradient(100deg,#fffdf8_0%,#fbf3e0_26%,#f6f0df_56%,#edf2e8_100%)] shadow-[0_-12px_34px_rgba(50,43,30,0.11)]">
+      <div className="relative border-t border-line/70 bg-[linear-gradient(100deg,#ffffff_0%,#fbf3e0_26%,#f6f0df_56%,#edf2e8_100%)] shadow-player">
         {sleepRemainingMs !== null ? (
           <button
             type="button"
@@ -338,7 +338,7 @@ function DockPlayer({ onExpand }: { onExpand: () => void }) {
   const { t } = useI18n();
   if (!currentTrack) return null;
   return (
-    <div className="fixed bottom-6 left-[268px] z-40 hidden flex-col items-center gap-2 rounded-2xl border border-line/70 bg-[linear-gradient(160deg,#fffdf8_0%,#fbf1dc_55%,#ecf1e7_100%)] p-2 shadow-lift lg:flex">
+    <div className="fixed bottom-6 left-[268px] z-40 hidden flex-col items-center gap-2 rounded-2xl border border-line/70 bg-[linear-gradient(160deg,#ffffff_0%,#fbf1dc_55%,#ecf1e7_100%)] p-2 shadow-lift lg:flex">
       <button type="button" onClick={onExpand} className="relative size-12 overflow-hidden rounded-xl ring-1 ring-ink/10 transition hover:ring-gold/60" aria-label={t("player.openPlayer")}>
         <Image
           src={imgSrc(currentTrack.image, "/images/music-studio.jpg")}

@@ -20,6 +20,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { SectionHeading } from "@/components/section-heading";
 import {
   getChurchesData,
@@ -28,8 +29,17 @@ import {
   getLiveChurchesData,
   getEventsData,
 } from "@/lib/data";
-import { ChurchMap, ChurchMapFullscreen, FALLBACK_CENTRE } from "@/components/map/ChurchMap";
-import { DEFAULT_RADIUS_KM, RADIUS_CHOICES, type LatLng, type RadiusKm } from "@/lib/geo";
+import {
+  ALL_NEARBY_KM,
+  DEFAULT_RADIUS_KM,
+  FALLBACK_CENTRE,
+  RADIUS_CHOICES,
+  distanceKm,
+  formatDistance,
+  isValidCoordinate,
+  type LatLng,
+  type SearchRadius,
+} from "@/lib/geo";
 import type { Church, ChurchDetail, EventItem, ServiceTime } from "@/lib/types";
 import { imgSrc } from "../lib/image";
 
@@ -69,10 +79,29 @@ function regionOf(church: Church): string {
 /** Stable empty reference so memoized filters do not churn before data arrives. */
 const NO_CHURCHES: Church[] = [];
 
+/**
+ * Leaflet touches `window` as soon as it is imported, so the map is loaded only
+ * in the browser. `ssr: false` is valid here because this whole page is a Client
+ * Component; the placeholder keeps the layout from jumping when the tiles land.
+ */
+const MapLoading = () => (
+  <div className="grid h-[320px] place-items-center rounded-[24px] border border-line bg-surface-soft text-sm text-ink-muted sm:h-[380px]">
+    <Loader2 size={18} className="mr-2 inline animate-spin text-sage" /> Loading the map…
+  </div>
+);
+const ChurchMap = dynamic(() => import("@/components/map/ChurchMap").then((mod) => mod.ChurchMap), {
+  ssr: false,
+  loading: MapLoading,
+});
+const ChurchMapFullscreen = dynamic(
+  () => import("@/components/map/ChurchMap").then((mod) => mod.ChurchMapFullscreen),
+  { ssr: false },
+);
+
 export function ChurchExperience() {
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"list" | "map">("map");
-  const [radiusKm, setRadiusKm] = useState<RadiusKm>(DEFAULT_RADIUS_KM);
+  const [radiusKm, setRadiusKm] = useState<SearchRadius>(DEFAULT_RADIUS_KM);
   const [region, setRegion] = useState("all");
   const [reloadKey, setReloadKey] = useState(0);
   /**
@@ -102,6 +131,8 @@ export function ChurchExperience() {
   const allChurches = directoryResult?.items ?? NO_CHURCHES;
   const directoryLoading = directoryResult?.key !== reloadKey;
   const directoryError = directoryResult?.key === reloadKey && directoryResult.error;
+  /** The last stop on the range control: every church in the register. */
+  const allChurchesMode = radiusKm === ALL_NEARBY_KM;
 
   useEffect(() => {
     let cancelled = false;
@@ -193,6 +224,22 @@ export function ChurchExperience() {
     [selected, shown],
   );
 
+  /**
+   * An empty radius is not the end of the answer: the directory is already
+   * loaded, so we can tell the reader which registered church is actually
+   * closest and offer to put the whole register on the map.
+   */
+  const nearestFromDirectory = useMemo(() => {
+    if (!myLocation || allChurches.length === 0) return null;
+    return allChurches
+      .filter((church) => isValidCoordinate({ lat: church.latitude, lng: church.longitude }))
+      .map((church) => ({
+        church,
+        km: distanceKm(myLocation, { lat: church.latitude, lng: church.longitude }),
+      }))
+      .sort((a, b) => a.km - b.km)[0] ?? null;
+  }, [myLocation, allChurches]);
+
   // The record behind the selected church, for the members tag and the next
   // service. Fetched per selection rather than for every church in the list.
   // The record is stored alongside the id it belongs to, so the panel blanks
@@ -269,8 +316,10 @@ export function ChurchExperience() {
               </h1>
               <p className="mt-3 max-w-lg text-sm leading-6 text-white/65">
                 {myLocation
-                  ? `Showing verified churches within ${radiusKm} km of you. Widen the range to see more.`
-                  : "Share your location and we will find the churches, ministries and gatherings closest to you."}
+                  ? allChurchesMode
+                    ? "Showing every registered church, nearest to you first, on a real street map."
+                    : `Showing registered churches within ${radiusKm} km of you. Widen the range to see more.`
+                  : "Share your location and we will plot the registered SDA churches nearest to you on a real street map."}
               </p>
             </div>
 
@@ -303,7 +352,7 @@ export function ChurchExperience() {
           <div className="mt-7 grid grid-cols-3 gap-2 sm:gap-3">
             <Metric
               value={myLocation ? String(shown.length) : directoryLoading || directoryError ? "—" : String(allChurches.length)}
-              label={myLocation ? `Within ${radiusKm} km` : "Churches listed"}
+              label={myLocation ? (allChurchesMode ? "All registered" : `Within ${radiusKm} km`) : "Churches listed"}
             />
             <Metric value={String(liveChurches.length || liveThisWeek)} label="Live this week" />
             <Metric value={String(newActivities)} label="New activities" />
@@ -317,34 +366,45 @@ export function ChurchExperience() {
         </div>
       </section>
 
-      {/* The slider steps through exactly the radii the nearby API accepts. */}
+      {/* A radius is a real distance, never a zoom level. The last choice drops
+          the circle entirely and plots the whole register, nearest first. */}
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Search range">
             <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink-muted">Within</span>
-            <input
-              type="range"
-              min={RADIUS_CHOICES[0]}
-              max={RADIUS_CHOICES[RADIUS_CHOICES.length - 1]}
-              step={1}
-              value={radiusKm}
-              onChange={(event) => {
-                const next = RADIUS_CHOICES.find((km) => km === Number(event.target.value));
-                if (next !== undefined) setRadiusKm(next);
-              }}
-              aria-label="Search radius in kilometres"
-              className="h-1.5 w-36 cursor-pointer appearance-none rounded-full bg-surface-soft accent-sage sm:w-44"
-            />
-            <span className="w-12 text-sm font-bold tabular-nums text-ink">{radiusKm} km</span>
-            {!myLocation ? (
-              <span className="text-xs text-ink-muted">Share a location to search by distance.</span>
-            ) : null}
-          </div>
-          <div className="mt-1.5 flex gap-5 pl-[3.7rem] text-[10px] font-semibold text-ink-muted">
             {RADIUS_CHOICES.map((km) => (
-              <span key={km}>{km} km</span>
+              <button
+                key={km}
+                type="button"
+                aria-pressed={!allChurchesMode && radiusKm === km}
+                onClick={() => setRadiusKm(km)}
+                className={`rounded-full px-3 py-1.5 text-xs font-semibold tabular-nums transition ${
+                  !allChurchesMode && radiusKm === km
+                    ? "bg-sage text-white shadow-soft"
+                    : "border border-line bg-surface text-ink-muted hover:border-sage/50 hover:text-ink"
+                }`}
+              >
+                {km} km
+              </button>
             ))}
+            <button
+              type="button"
+              aria-pressed={allChurchesMode}
+              onClick={() => setRadiusKm(ALL_NEARBY_KM)}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                allChurchesMode
+                  ? "bg-gold text-ink shadow-soft"
+                  : "border border-line bg-surface text-ink-muted hover:border-gold/60 hover:text-ink"
+              }`}
+            >
+              All churches
+            </button>
           </div>
+          <p className="mt-1.5 text-[11px] text-ink-muted">
+            {myLocation
+              ? "Plotted on a real street map and sorted by distance from you."
+              : "Share a location to search by distance."}
+          </p>
         </div>
 
         <label className="relative block sm:w-72">
@@ -384,7 +444,7 @@ export function ChurchExperience() {
       <div className="mb-5 flex items-center justify-between gap-3">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
-            {myLocation ? `Within ${radiusKm} km of you` : "Browse the directory"}
+            {myLocation ? (allChurchesMode ? "Every registered church, nearest first" : `Within ${radiusKm} km of you`) : "Browse the directory"}
           </p>
           <h2 className="mt-1 font-display text-[27px] font-semibold tracking-[-0.03em]">Churches to explore</h2>
         </div>
@@ -418,6 +478,7 @@ export function ChurchExperience() {
               myLocation={myLocation}
               selectedChurch={activeChurch}
               onSelectChurch={setSelected}
+              showRadius={!allChurchesMode}
               onOpenFullscreen={() => setFullscreen(true)}
             />
           ) : null}
@@ -435,7 +496,11 @@ export function ChurchExperience() {
               <NoticeCard
                 loading
                 title="Looking nearby…"
-                message={`Checking churches within ${radiusKm} km of you.`}
+                message={
+                  allChurchesMode
+                    ? "Reading the full register and sorting every church by distance from you."
+                    : `Checking registered churches within ${radiusKm} km of you.`
+                }
               />
             ) : directoryLoading && !myLocation ? (
               <div className="space-y-3" aria-label="Loading churches" aria-busy="true">
@@ -473,9 +538,13 @@ export function ChurchExperience() {
                 title={myLocation ? "No churches in range" : region !== "all" ? `No churches in ${region}` : "No churches match that search"}
                 message={
                   myLocation
-                    ? `No verified church within ${radiusKm} km of you. Try a wider range or clear your filters.`
+                    ? nearestFromDirectory
+                      ? `No registered church within ${radiusKm} km of you. The closest in the register is ${nearestFromDirectory.church.name}, ${formatDistance(nearestFromDirectory.km)} away.`
+                      : `No registered church within ${radiusKm} km of you. Widen the range or clear your filters.`
                     : "Try another region or a shorter search term."
                 }
+                actionLabel={myLocation && !allChurchesMode ? "See all registered churches" : undefined}
+                onAction={myLocation && !allChurchesMode ? () => setRadiusKm(ALL_NEARBY_KM) : undefined}
               />
             )}
           </div>
@@ -697,6 +766,7 @@ export function ChurchExperience() {
           myLocation={myLocation}
           selectedChurch={activeChurch}
           onSelectChurch={setSelected}
+          showRadius={!allChurchesMode}
           onBack={() => setFullscreen(false)}
         />
       ) : null}

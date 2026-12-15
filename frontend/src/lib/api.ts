@@ -87,6 +87,9 @@ export async function getHymnThemes(language?: string) {
 }
 
 export async function getSermons() { return fetchJson<Sermon[]>("/api/sermons"); }
+export async function getSermonDetail(id: string) {
+  return fetchJson<import("./types").SermonDetail>(`/api/sermons/${encodeURIComponent(id)}`);
+}
 export async function getNews() { return fetchJson<NewsItem[]>("/api/news"); }
 
 /**
@@ -121,7 +124,15 @@ export async function getChurchDetail(idOrSlug: string) {
  * someone else's neighbourhood is worse than no answer.
  */
 export async function getChurchesNearby(lat: number, lng: number, radiusKm: number) {
-  const query = new URLSearchParams({ lat: String(lat), lng: String(lng), radius: String(radiusKm) });
+  // The API defaults to 20 rows. "All the churches around me" must not be
+  // silently truncated to the first page, so ask for its maximum of 100 — the
+  // directory is small enough that this is genuinely everything near the reader.
+  const query = new URLSearchParams({
+    lat: String(lat),
+    lng: String(lng),
+    radius: String(radiusKm),
+    limit: "100",
+  });
   return fetchJson<Church[]>(`/api/churches?${query.toString()}`, { noStore: true });
 }
 
@@ -130,7 +141,18 @@ export async function getLiveChurches() {
   return fetchJson<Church[]>("/api/churches?live=true");
 }
 
-export async function getEvents() { return fetchJson<EventItem[]>("/api/events"); }
+/**
+ * `GET /api/events` is upcoming-only by default. The events page asks for the
+ * past calendar as a fallback when nothing is upcoming, so an empty register
+ * does not look like a broken page.
+ */
+export async function getEvents(options: { upcoming?: boolean; limit?: number } = {}) {
+  const params = new URLSearchParams();
+  if (options.upcoming === false) params.set("upcoming", "false");
+  if (options.limit) params.set("limit", String(options.limit));
+  const query = params.toString();
+  return fetchJson<EventItem[]>(`/api/events${query ? `?${query}` : ""}`);
+}
 export async function search(q: string) { return fetchJson<SearchResult[]>(`/api/search?q=${encodeURIComponent(q)}`); }
 
 // HelloAO Bible endpoints (backend-v2: /api/bible/helloao)

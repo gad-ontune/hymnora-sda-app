@@ -1,5 +1,5 @@
 import {
-  getTracks, getHeroTrack, getHome, getLiveStreams, getVideos, getHymns, getSermons,
+  getTracks, getHeroTrack, getHome, getLiveStreams, getVideos, getHymns, getSermons, getSermonDetail,
   getNews, getNewsArticles, getNewsFacets, getNewsArticle, recordNewsView,
   getChurches, getEvents, search,
   getMusicHome, getMusicFacets, getMix, browseMusic,
@@ -7,7 +7,7 @@ import {
   getChurchesNearby, getChurchDetail, getLiveChurches,
 } from "./api";
 import type {
-  Track, Hymn, Sermon, NewsItem, NewsArticle, NewsFacets, Church, ChurchDetail, EventItem,
+  Track, Hymn, Sermon, SermonDetail, NewsItem, NewsArticle, NewsFacets, Church, ChurchDetail, EventItem,
   HomeDashboard, LiveStream,
   MusicHome, MusicFacets, MixDetail, VideoPage, VideoFacets, VideoDetail,
   ReelPage, ReelFacets, ReelDetail, NewsRelated,
@@ -54,7 +54,10 @@ export async function getReelsData(query: Parameters<typeof getReels>[0] = {}): 
 export async function getReelFacetsData(): Promise<ReelFacets> { return getReelFacets(); }
 export async function getReelData(videoId: string): Promise<ReelDetail> { return getReel(videoId); }
 export async function getNewsRelatedData(idOrSlug: string): Promise<NewsRelated> { return getNewsRelated(idOrSlug); }
-export async function getEventsData(): Promise<EventItem[]> { return getEvents(); }
+export async function getEventsData(options: { upcoming?: boolean; limit?: number } = {}): Promise<EventItem[]> {
+  return getEvents(options);
+}
+export async function getSermonDetailData(id: string): Promise<SermonDetail> { return getSermonDetail(id); }
 export async function getSearchData(q: string) { return search(q); }
 
 // ─── Music and video pages ───────────────────────────────────────────────────

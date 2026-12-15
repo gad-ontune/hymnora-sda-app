@@ -12,6 +12,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  ALL_NEARBY_KM,
   DEFAULT_RADIUS_KM,
   RADIUS_CHOICES,
   distanceKm,
@@ -107,9 +108,17 @@ describe("the map zooms out as the range widens", () => {
     }
   });
 
-  it("starts at 1 km unless told otherwise", () => {
-    assert.equal(DEFAULT_RADIUS_KM, 1);
+  it("starts wide enough to reach more than one neighbourhood", () => {
+    assert.equal(DEFAULT_RADIUS_KM, 25);
     assert.equal(RADIUS_CHOICES[0], 1);
+    assert.ok(RADIUS_CHOICES[RADIUS_CHOICES.length - 1] >= 100);
+  });
+
+  it("offers the whole register as the last stop", () => {
+    // The backend clamps a radius to 20,000 km; asking for exactly that is the
+    // honest way to say "every registered church, nearest first".
+    assert.equal(ALL_NEARBY_KM, 20_000);
+    assert.ok(radiusBounds(NAIROBI, ALL_NEARBY_KM).east - radiusBounds(NAIROBI, ALL_NEARBY_KM).west >= 359);
   });
 
   it("stays inside the zoom levels a map actually has", () => {

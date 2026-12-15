@@ -149,6 +149,24 @@ export type Sermon = {
   language: string;
 };
 
+/** `GET /api/sermons/:id` adds the reading copy the card list does not carry. */
+export type SermonChapter = { at: number; label: string };
+
+export type SermonDetail = Sermon & {
+  speakerBio: string | null;
+  description: string | null;
+  scriptureReference: string | null;
+  durationSeconds: number;
+  audioUrl: string | null;
+  videoUrl: string | null;
+  downloadable: boolean;
+  captionsAvailable: boolean;
+  transcript: string | null;
+  chapters: SermonChapter[];
+  playCount: number;
+  publishedAt: string | null;
+};
+
 export type EventItem = {
   id: string;
   day: string;

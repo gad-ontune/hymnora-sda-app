@@ -14,12 +14,30 @@
 
 export const EARTH_RADIUS_KM = 6371;
 
-/** The ranges a reader may pick, in kilometres. */
-export const RADIUS_CHOICES = [1, 2, 3, 4] as const;
+/**
+ * The ranges a reader may pick, in kilometres.
+ *
+ * The old control stopped at 4 km, which is smaller than the distance between
+ * most Adventist churches even in a dense city. These steps reach from a
+ * neighbourhood to a whole region. The API accepts radii up to 20,000 km.
+ */
+export const RADIUS_CHOICES = [1, 5, 10, 25, 50, 100, 500] as const;
 export type RadiusKm = (typeof RADIUS_CHOICES)[number];
-export const DEFAULT_RADIUS_KM: RadiusKm = 1;
+export const DEFAULT_RADIUS_KM: RadiusKm = 25;
+
+/**
+ * "All registered churches" — the last stop on the range control. The backend
+ * clamps at 20,000 km, sorts by real distance, and returns every church, so this
+ * is the honest answer to "show me the churches around me" when nobody nearby is
+ * registered yet. The map draws no radius circle in this mode.
+ */
+export const ALL_NEARBY_KM = 20_000;
+export type SearchRadius = RadiusKm | typeof ALL_NEARBY_KM;
 
 export type LatLng = { lat: number; lng: number };
+
+/** Where the map looks before the reader has shared a location. Nairobi. */
+export const FALLBACK_CENTRE: LatLng = { lat: -1.2921, lng: 36.8219 };
 
 const toRad = (degrees: number) => (degrees * Math.PI) / 180;
 
@@ -72,12 +90,16 @@ export function radiusBounds(centre: LatLng, radiusKm: number): {
   // the box finite: past about 89.5° a radius genuinely wraps the globe, and the
   // honest answer is "the whole world", not a number that goes to infinity.
   const cos = Math.max(0.0001, Math.cos(toRad(centre.lat)));
-  const lngDelta = Math.min(180, radiusKm / (111.32 * cos));
+  const lngDelta = radiusKm / (111.32 * cos);
+  // Once the circle covers half the globe in longitude, clamping each edge
+  // against ±180 separately produces a lopsided box (Nairobi at 20,000 km used
+  // to end up spanning 323°). The honest answer at that scale is the whole world.
+  const wrapsGlobe = centre.lng + lngDelta >= 180 || centre.lng - lngDelta <= -180;
   return {
     north: Math.min(90, centre.lat + latDelta),
     south: Math.max(-90, centre.lat - latDelta),
-    east: Math.min(180, centre.lng + lngDelta),
-    west: Math.max(-180, centre.lng - lngDelta),
+    east: wrapsGlobe ? 180 : Math.min(180, centre.lng + lngDelta),
+    west: wrapsGlobe ? -180 : Math.max(-180, centre.lng - lngDelta),
   };
 }
 

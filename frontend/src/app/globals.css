@@ -21,13 +21,13 @@
    is allowed to flip between near-black on light themes and cream on Dusk. */
 :root {
   --canvas: #f4efe4;
-  --surface: #fffdf8;
+  --surface: #ffffff;
   --surface-soft: #ece4d3;
   --ink: #1f1e19;
   --ink-soft: #4b473d;
   --ink-muted: #746f63;
   --ink-fill: #1f1e19;
-  --line: #d9cfbb;
+  --line: #e7e0d2;
   --gold: #b68935;
   --gold-light: #e4c97e;
   --gold-soft: #f1e5c7;
@@ -42,22 +42,28 @@
   --paper: #f6ebd2;
   --paper-deep: #efe0bb;
   --white: #ffffff;
-  --shadow-soft: 0 18px 50px rgba(50, 43, 30, 0.08);
+  /* ── Neumorphism ──────────────────────────────────────────────────────────
+     One light source, top-left. Every raised thing is a pair of shadows: a
+     white highlight where the light lands and a tinted shade where it does
+     not. `soft` is for cards, `lift` for controls sitting just above them,
+     and `inset` for fields and pressed states that sink into the page. */
+  --shadow-soft: 10px 10px 26px rgba(160, 149, 128, 0.24), -10px -10px 26px rgba(255, 255, 255, 0.95);
   /* Tighter and darker than `soft`: for things that sit just above the page,
      like artwork and the bubble play buttons. */
-  --shadow-lift: 0 8px 20px rgba(50, 43, 30, 0.18);
-  --shadow-player: 0 -14px 40px rgba(38, 34, 25, 0.13);
+  --shadow-lift: 5px 5px 14px rgba(160, 149, 128, 0.3), -5px -5px 14px rgba(255, 255, 255, 0.95);
+  --shadow-inset: inset 5px 5px 10px rgba(160, 149, 128, 0.22), inset -5px -5px 10px rgba(255, 255, 255, 0.9);
+  --shadow-player: 0 -10px 28px rgba(38, 34, 25, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 [data-theme="warm"] {
   --canvas: #f4efe4;
-  --surface: #fffdf8;
+  --surface: #ffffff;
   --surface-soft: #ece4d3;
   --ink: #1f1e19;
   --ink-soft: #4b473d;
   --ink-muted: #746f63;
   --ink-fill: #1f1e19;
-  --line: #d9cfbb;
+  --line: #e7e0d2;
   --gold: #b68935;
   --gold-light: #e4c97e;
   --gold-soft: #f1e5c7;
@@ -68,9 +74,10 @@
   --paper: #f6ebd2;
   --paper-deep: #efe0bb;
   --white: #ffffff;
-  --shadow-soft: 0 18px 50px rgba(50, 43, 30, 0.08);
-  --shadow-lift: 0 8px 20px rgba(50, 43, 30, 0.18);
-  --shadow-player: 0 -14px 40px rgba(38, 34, 25, 0.13);
+  --shadow-soft: 10px 10px 26px rgba(160, 149, 128, 0.24), -10px -10px 26px rgba(255, 255, 255, 0.95);
+  --shadow-lift: 5px 5px 14px rgba(160, 149, 128, 0.3), -5px -5px 14px rgba(255, 255, 255, 0.95);
+  --shadow-inset: inset 5px 5px 10px rgba(160, 149, 128, 0.22), inset -5px -5px 10px rgba(255, 255, 255, 0.9);
+  --shadow-player: 0 -10px 28px rgba(38, 34, 25, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 /* Canvas — the cooler end of the same parchment: cream canvases, white cards,
@@ -78,13 +85,13 @@
    choice existed. */
 [data-theme="light"] {
   --canvas: #f3f1ea;
-  --surface: #fdfdfb;
+  --surface: #ffffff;
   --surface-soft: #e9e6dc;
   --ink: #23211b;
   --ink-soft: #4f4c42;
   --ink-muted: #777268;
   --ink-fill: #23211b;
-  --line: #d8d4c6;
+  --line: #e6e3da;
   --gold: #a88333;
   --gold-light: #dcc27e;
   --gold-soft: #f0e7ce;
@@ -95,9 +102,10 @@
   --paper: #f4ecd4;
   --paper-deep: #ecdbb8;
   --white: #ffffff;
-  --shadow-soft: 0 18px 50px rgba(38, 36, 30, 0.09);
-  --shadow-lift: 0 8px 20px rgba(38, 36, 30, 0.19);
-  --shadow-player: 0 -14px 40px rgba(30, 29, 26, 0.14);
+  --shadow-soft: 10px 10px 26px rgba(151, 145, 131, 0.24), -10px -10px 26px rgba(255, 255, 255, 0.95);
+  --shadow-lift: 5px 5px 14px rgba(151, 145, 131, 0.3), -5px -5px 14px rgba(255, 255, 255, 0.95);
+  --shadow-inset: inset 5px 5px 10px rgba(151, 145, 131, 0.22), inset -5px -5px 10px rgba(255, 255, 255, 0.9);
+  --shadow-player: 0 -10px 28px rgba(30, 29, 26, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 /* Dusk — true black, not warm charcoal. The page is the darkest surface in the
@@ -114,7 +122,7 @@
   --ink-soft: #d6cfc0;
   --ink-muted: #9c9384;
   --ink-fill: #050505;
-  --line: rgba(255, 255, 255, 0.14);
+  --line: rgba(255, 255, 255, 0.09);
   --gold: #f2be62;
   --gold-light: #ffe6ae;
   --gold-soft: #38280f;
@@ -125,9 +133,10 @@
   --paper: #171208;
   --paper-deep: #241a0b;
   --white: #ffffff;
-  --shadow-soft: 0 22px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.025);
-  --shadow-lift: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.05);
-  --shadow-player: 0 -14px 44px rgba(0, 0, 0, 0.92);
+  --shadow-soft: 10px 10px 28px rgba(0, 0, 0, 0.85), -4px -4px 12px rgba(255, 255, 255, 0.012);
+  --shadow-lift: 5px 5px 16px rgba(0, 0, 0, 0.85), -2px -2px 8px rgba(255, 255, 255, 0.015);
+  --shadow-inset: inset 5px 5px 10px rgba(0, 0, 0, 0.7), inset -2px -2px 6px rgba(255, 255, 255, 0.012);
+  --shadow-player: 0 -10px 30px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.025);
 }
 
 /* ── Sanctuary ─────────────────────────────────────────────────────────────
@@ -136,13 +145,13 @@
    surface that makes this palette recognisable at a glance. */
 [data-theme="sanctuary"] {
   --canvas: #f2f1ea;
-  --surface: #fffdf8;
+  --surface: #ffffff;
   --surface-soft: #e8e6db;
   --ink: #1d1c18;
   --ink-soft: #49463d;
   --ink-muted: #756f64;
   --ink-fill: #1f2a44;
-  --line: #d5d1c4;
+  --line: #e4e1d7;
   --gold: #b2872f;
   --gold-light: #e6cd8d;
   --gold-soft: #f0e6cc;
@@ -153,9 +162,10 @@
   --paper: #f5edd7;
   --paper-deep: #ecdcba;
   --white: #ffffff;
-  --shadow-soft: 0 18px 50px rgba(40, 44, 58, 0.09);
-  --shadow-lift: 0 8px 20px rgba(40, 44, 58, 0.2);
-  --shadow-player: 0 -14px 40px rgba(30, 34, 48, 0.16);
+  --shadow-soft: 10px 10px 26px rgba(146, 148, 156, 0.24), -10px -10px 26px rgba(255, 255, 255, 0.95);
+  --shadow-lift: 5px 5px 14px rgba(146, 148, 156, 0.3), -5px -5px 14px rgba(255, 255, 255, 0.95);
+  --shadow-inset: inset 5px 5px 10px rgba(146, 148, 156, 0.22), inset -5px -5px 10px rgba(255, 255, 255, 0.9);
+  --shadow-player: 0 -10px 28px rgba(30, 34, 48, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 /* ── Garden ────────────────────────────────────────────────────────────────
@@ -163,13 +173,13 @@
    clay accents. It is the quiet, outdoor counterpart to Sanctuary's blue. */
 [data-theme="garden"] {
   --canvas: #f1f0e5;
-  --surface: #fdfcf5;
+  --surface: #ffffff;
   --surface-soft: #e6e6d6;
   --ink: #1f211a;
   --ink-soft: #494c3c;
   --ink-muted: #73765f;
   --ink-fill: #293a2c;
-  --line: #d5d7c5;
+  --line: #e4e5d8;
   --gold: #a98a33;
   --gold-light: #dfc886;
   --gold-soft: #ece4c7;
@@ -180,9 +190,10 @@
   --paper: #f4efd8;
   --paper-deep: #e8dfbf;
   --white: #ffffff;
-  --shadow-soft: 0 18px 50px rgba(38, 46, 32, 0.09);
-  --shadow-lift: 0 8px 20px rgba(38, 46, 32, 0.2);
-  --shadow-player: 0 -14px 40px rgba(30, 38, 26, 0.15);
+  --shadow-soft: 10px 10px 26px rgba(147, 152, 134, 0.24), -10px -10px 26px rgba(255, 255, 255, 0.95);
+  --shadow-lift: 5px 5px 14px rgba(147, 152, 134, 0.3), -5px -5px 14px rgba(255, 255, 255, 0.95);
+  --shadow-inset: inset 5px 5px 10px rgba(147, 152, 134, 0.22), inset -5px -5px 10px rgba(255, 255, 255, 0.9);
+  --shadow-player: 0 -10px 28px rgba(30, 38, 26, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 /* ── Sunset ────────────────────────────────────────────────────────────────
@@ -190,13 +201,13 @@
    terracotta accent is allowed to lead, which is the point of the palette. */
 [data-theme="sunset"] {
   --canvas: #f7efe6;
-  --surface: #fffbf6;
+  --surface: #ffffff;
   --surface-soft: #f0e2d5;
   --ink: #241d18;
   --ink-soft: #51453b;
   --ink-muted: #7d6d5f;
   --ink-fill: #43262a;
-  --line: #e0d1c2;
+  --line: #ece0d4;
   --gold: #b07a2e;
   --gold-light: #e7c98b;
   --gold-soft: #f3e4c8;
@@ -207,9 +218,10 @@
   --paper: #f8e8d3;
   --paper-deep: #f0d9ba;
   --white: #ffffff;
-  --shadow-soft: 0 18px 50px rgba(60, 38, 32, 0.09);
-  --shadow-lift: 0 8px 20px rgba(60, 38, 32, 0.2);
-  --shadow-player: 0 -14px 40px rgba(50, 30, 26, 0.15);
+  --shadow-soft: 10px 10px 26px rgba(167, 146, 134, 0.24), -10px -10px 26px rgba(255, 255, 255, 0.95);
+  --shadow-lift: 5px 5px 14px rgba(167, 146, 134, 0.3), -5px -5px 14px rgba(255, 255, 255, 0.95);
+  --shadow-inset: inset 5px 5px 10px rgba(167, 146, 134, 0.22), inset -5px -5px 10px rgba(255, 255, 255, 0.9);
+  --shadow-player: 0 -10px 28px rgba(50, 30, 26, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 /* ── Midnight ──────────────────────────────────────────────────────────────
@@ -224,7 +236,7 @@
   --ink-soft: #c3c0b3;
   --ink-muted: #8b8779;
   --ink-fill: #1b2433;
-  --line: #2b3242;
+  --line: #232936;
   --gold: #d4a94e;
   --gold-light: #f0dba7;
   --gold-soft: #332a1b;
@@ -235,9 +247,10 @@
   --paper: #201d14;
   --paper-deep: #2b2718;
   --white: #ffffff;
-  --shadow-soft: 0 18px 50px rgba(0, 0, 0, 0.45);
-  --shadow-lift: 0 8px 20px rgba(0, 0, 0, 0.5);
-  --shadow-player: 0 -14px 40px rgba(0, 0, 0, 0.55);
+  --shadow-soft: 10px 10px 28px rgba(0, 0, 0, 0.6), -4px -4px 12px rgba(255, 255, 255, 0.012);
+  --shadow-lift: 5px 5px 16px rgba(0, 0, 0, 0.65), -2px -2px 8px rgba(255, 255, 255, 0.015);
+  --shadow-inset: inset 5px 5px 10px rgba(0, 0, 0, 0.6), inset -2px -2px 6px rgba(255, 255, 255, 0.012);
+  --shadow-player: 0 -10px 30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.02);
 }
 
 :root {
@@ -276,6 +289,7 @@
   --font-signature: var(--font-signature-face);
   --shadow-soft: var(--shadow-soft);
   --shadow-lift: var(--shadow-lift);
+  --shadow-inset: var(--shadow-inset);
   --shadow-player: var(--shadow-player);
 }
 
@@ -323,6 +337,65 @@ a {
 :focus-visible {
   outline: 3px solid rgba(182, 137, 53, 0.48);
   outline-offset: 3px;
+}
+
+/* ── Neumorphism ─────────────────────────────────────────────────────────────
+   Soft UI is a light source and a material, nothing else: raised things carry
+   a highlight on the lit edge and a shade on the other, and fields are the
+   same material pressed in. Cards and controls inherit this through the
+   `shadow-soft`/`shadow-lift` tokens; these rules cover the elements that
+   never had a shadow utility of their own. */
+
+/* Text fields sink into the page. Focus is left alone so the existing focus
+   ring (a box-shadow itself) is never overwritten. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(:focus-visible),
+select:not(:focus-visible),
+textarea:not(:focus-visible) {
+  box-shadow: var(--shadow-inset);
+}
+
+/* A pressable surface sinks when it is pressed, instead of only changing
+   colour. Only `:active`, so static badges that borrow `shadow-lift` are
+   unaffected. */
+.shadow-lift:active {
+  box-shadow: var(--shadow-inset);
+  transform: translateY(1px);
+}
+
+kbd {
+  box-shadow: var(--shadow-lift);
+}
+
+/* Small solid controls (icon buttons, filter pills) that asked for a surface
+   but never for a shadow become raised too. `~=` matches the exact utility
+   token, so a `hover:bg-surface` does not count as a surface. */
+button[class~="bg-surface"]:not([class*="shadow-"]),
+a[class~="bg-surface"]:not([class*="shadow-"]),
+button[class~="bg-canvas"]:not([class*="shadow-"]),
+a[class~="bg-canvas"]:not([class*="shadow-"]) {
+  box-shadow: var(--shadow-lift);
+}
+
+/* Soft-tinted wells (chips, thumbnails, small panels) read as pressed into the
+   surface, the counterweight to the raised cards. */
+[class~="bg-surface-soft"]:not([class*="shadow-"]) {
+  box-shadow: var(--shadow-inset);
+}
+
+.sheet-note {
+  box-shadow: var(--shadow-inset);
+}
+
+.range-gold {
+  box-shadow: var(--shadow-inset);
+}
+
+.range-gold::-webkit-slider-thumb {
+  box-shadow: var(--shadow-lift);
+}
+
+.range-gold::-moz-range-thumb {
+  box-shadow: var(--shadow-lift);
 }
 
 .no-scrollbar {
@@ -631,4 +704,138 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ── Leaflet / OpenStreetMap church map ─────────────────────────────────────
+   Leaflet ships a light stylesheet; these rules restyle it with the app's theme
+   tokens so the map belongs to the same page as the cards around it. The tiles
+   stay untouched except in the dark atmospheres, where an invert keeps the
+   street detail legible instead of glaring white against a black canvas. */
+.church-map .leaflet-container {
+  background: var(--surface-soft);
+  font-family: inherit;
+}
+
+[data-theme="dark"] .church-map .leaflet-tile-pane,
+[data-theme="midnight"] .church-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.88) contrast(1.08) saturate(0.65);
+}
+
+[data-theme="sanctuary"] .church-map .leaflet-tile-pane,
+[data-theme="sunset"] .church-map .leaflet-tile-pane {
+  filter: sepia(0.18) saturate(1.05);
+}
+
+[data-theme="garden"] .church-map .leaflet-tile-pane {
+  filter: saturate(0.85) hue-rotate(12deg);
+}
+
+/* Church pins: a gold dot, promoted to sage with a tick when selected. */
+.church-pin {
+  background: transparent;
+  border: 0;
+}
+
+.church-pin__dot {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 3px solid var(--surface);
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.church-pin__dot--selected {
+  transform: scale(1.14);
+  background: var(--sage);
+  box-shadow: 0 0 0 5px rgb(var(--sage-rgb, 147 209 166) / 0.24), 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.church-you {
+  background: transparent;
+  border: 0;
+}
+
+.church-you__dot,
+.church-you__ping {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+}
+
+.church-you__dot {
+  width: 13px;
+  height: 13px;
+  border: 2px solid #fff;
+  background: var(--terracotta);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.church-you__ping {
+  width: 26px;
+  height: 26px;
+  background: rgb(255 145 111 / 0.28);
+  animation: church-you-pulse 2.2s ease-out infinite;
+}
+
+@keyframes church-you-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+/* Popups are React content, so only the Leaflet wrapper needs restyling. */
+.church-map .leaflet-popup-content-wrapper,
+.church-map .leaflet-popup-tip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lift);
+}
+
+.church-map .leaflet-popup-content-wrapper {
+  border-radius: 16px;
+}
+
+.church-map .leaflet-popup-content {
+  margin: 12px 14px;
+  line-height: 1.4;
+}
+
+/* Zoom and attribution sit above the tiles and below the page HUD. */
+.church-map .leaflet-control-zoom {
+  margin-bottom: 74px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+.church-map .leaflet-control-zoom a {
+  border: 0 !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  font-weight: 700;
+}
+
+.church-map .leaflet-control-zoom a:hover {
+  background: var(--surface-soft) !important;
+  color: var(--gold) !important;
+}
+
+.church-map .leaflet-control-attribution {
+  background: var(--surface) !important;
+  color: var(--ink-muted) !important;
+  font-size: 9px !important;
+}
+
+.church-map .leaflet-control-attribution a {
+  color: var(--sage) !important;
 }
