@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bell, BookOpen, Check, ChevronRight, FileText, Globe2, KeyRound, Landmark, Leaf, LockKeyhole, LogOut, MonitorSmartphone, Moon, MoonStar, Palette, ShieldCheck, Sparkles, Sun, Sunset } from "lucide-react";
+import { Bell, BookOpen, Check, ChevronRight, Feather, FileText, Globe2, KeyRound, Landmark, Leaf, LockKeyhole, LogOut, MonitorSmartphone, Moon, MoonStar, Palette, ShieldCheck, Sparkles, Sun, Sunset } from "lucide-react";
 import { useState, useEffect } from "react";
 import { PageIntro } from "@/components/page-intro";
 import { RemindersModal } from "@/components/reminders-modal";
@@ -13,6 +13,7 @@ import { LANGUAGES, useI18n, useTheme, type ThemeChoice } from "@/lib/i18n";
 const themes = [
   { labelKey: "settings.themeCanvas", value: "light", icon: Sun },
   { labelKey: "settings.themeWarm", value: "warm", icon: BookOpen },
+  { labelKey: "settings.themeWool", value: "wool", icon: Feather },
   { labelKey: "settings.themeSanctuary", value: "sanctuary", icon: Landmark },
   { labelKey: "settings.themeGarden", value: "garden", icon: Leaf },
   { labelKey: "settings.themeSunset", value: "sunset", icon: Sunset },
