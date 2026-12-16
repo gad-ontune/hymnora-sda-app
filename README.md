@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hymnora SDA
 
-## Getting Started
+A digital home for Seventh-day Adventist worship, media, churches, news, Bible study, events and community life.
 
-First, run the development server:
+The repository is a small monorepo:
+
+| Path | What it is |
+| --- | --- |
+| `frontend/` | Next.js 16 App Router application (React 19, Tailwind CSS 4) |
+| `backend-v2/` | Express 5 + TypeScript API with SQLite storage |
+| `assets/` | Source material used by the content importers |
+
+## What is in the app
+
+- Music, mixes, videos and reels with an in-app player
+- The hymn library and reader, the Bible reader, and sermon transcripts
+- A church directory with a real Leaflet/OpenStreetMap map, radius search and "all churches" mode
+- News, events (calendar, saved gatherings and reminders) and live streams
+- Accounts, reading notes, favourites, reminders and eight visual atmospheres
+
+## Getting started
+
+Requirements: Node.js 22.18 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp backend-v2/.env.example backend-v2/.env   # fill in the secrets you need
+npm run dev                                 # frontend on :3000, API on :4000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The API creates its SQLite database on first run. Seed it with the demo content:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd backend-v2
+npm run setup        # migrate + seed + load hymns + load Bible
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+## Checks
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# frontend
+cd frontend && npx tsc --noEmit && npx eslint src tests && npm test
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# backend
+cd backend-v2 && npm run typecheck && npm test
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Design
 
-## Deploy on Vercel
+Colours live as CSS variables in `frontend/src/app/globals.css` and are exposed to Tailwind through `@theme inline`. A `data-theme` attribute on `<html>` repaints the whole app, including the sidebar, the player and the soft-UI shadows. The light atmospheres use pure `#FFFFFF` surfaces; Wool adds a woven texture with a cool, all-white palette, and Sanctuary is the professional navy-and-slate set.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for the Vercel (frontend) and Render (API) setup.
