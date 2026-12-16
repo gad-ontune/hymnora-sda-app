@@ -8,8 +8,9 @@ services:
     region: frankfurt
     rootDir: backend-v2
     buildCommand: npm install
-    # Migrate and seed before booting: a fresh instance starts with content.
-    startCommand: npm run migrate && npm run seed && node src/index.ts
+    # Migrate, seed, then import the full hymnal and Bible only if the fresh
+    # database is missing them. A populated database pays one COUNT.
+    startCommand: npm run migrate && npm run seed && npm run load:content && node src/index.ts
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV

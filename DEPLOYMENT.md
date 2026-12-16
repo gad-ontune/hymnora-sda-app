@@ -23,7 +23,7 @@ Environment variables to fill in after the blueprint creates the service:
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Push credentials (`npm run vapid:new` generates a pair) |
 | `SEED_DEMO_PASSWORD` | Password for the seeded demo accounts |
 
-The start command runs the migrations and the seed before booting, so a fresh instance has the demo content. Render's free plan has an ephemeral disk: data written at runtime is lost when the service redeploys. Attach a persistent disk (paid plan) and point `DATABASE_FILE` at it if the data must survive.
+The start command runs the migrations, the seed and a content check before booting, so a fresh instance has the demo content plus the full hymnal and Bible (the importers only run when those tables are missing). Render's free plan has an ephemeral disk: data written at runtime is lost when the service redeploys. Attach a persistent disk (paid plan) and point `DATABASE_FILE` at it if the data must survive.
 
 Health check: `GET /api/health`.
 

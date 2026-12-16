@@ -15,6 +15,7 @@
     "seed": "node src/db/seed.ts",
     "reset": "node src/db/seed.ts --reset",
     "load:hymns": "node src/db/loadAllHymns.ts",
+    "load:content": "node src/db/ensureContent.ts",
     "setup": "npm run migrate && npm run seed && npm run load:hymns && npm run load:bible",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "typecheck:all": "tsc -p tsconfig.check.json --noEmit",
