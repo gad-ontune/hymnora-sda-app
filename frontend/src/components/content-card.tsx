@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Clock3, MoreHorizontal } from "lucide-react";
+import { Clock3 } from "lucide-react";
 import type { Track } from "@/lib/types";
 import { FavoriteButton } from "./favorite-button";
 import { PlayButton } from "./play-button";
@@ -21,7 +21,6 @@ export function ContentCard({ track, href, compact = false }: { track: Track; hr
           <PlayButton track={track} className="size-10" />
           <FavoriteButton id={track.id} className="size-9" />
         </div>
-        {!compact ? <div className="absolute right-3 top-3"><button type="button" className="grid size-8 place-items-center rounded-full bg-ink-fill/45 text-white/80 opacity-0 transition group-hover:opacity-100" aria-label="More options"><MoreHorizontal size={17} /></button></div> : null}
       </div>
       <div className="mt-3 min-w-0 px-0.5">
         <div className="flex items-start justify-between gap-2">
