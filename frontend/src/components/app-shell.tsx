@@ -10,6 +10,7 @@ import {
   CalendarDays,
   Check,
   ChevronDown,
+  ChevronRight,
   Church,
   Headphones,
   Home,
@@ -209,18 +210,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           width, and the whole page began a rail-width past the sidebar. A fixed
           element is a positioned ancestor on its own, so the gradient layer
           inside does not need `relative` either. */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[252px] flex-col overflow-hidden bg-ink-fill text-white lg:flex">
+      <aside className="app-rail fixed inset-y-0 left-0 z-40 hidden w-[252px] flex-col overflow-hidden text-white lg:flex">
         {/*
-          A gradient and one warm light behind the rail, rather than a flat slab.
-          The nav used to sit on a single dark fill with an absolutely positioned
-          card floating over the scroll area; now the light is part of the
-          background and the footer is in the flow, so nothing can overlap the
-          last item in the list however long that list grows.
+          The rail's light and colour come from `.app-rail` in globals.css,
+          which reads the active atmosphere instead of a baked-in warm brown.
+          The footer stays in the flow, so nothing can overlap the last item in
+          the list however long that list grows.
         */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_75%_at_0%_0%,rgba(182,137,53,0.22)_0%,rgba(182,137,53,0)_55%),linear-gradient(180deg,#23221b_0%,#1f1e19_46%,#1a1913_100%)]"
-        />
         <div className="relative flex h-[86px] shrink-0 items-center px-6">
           <Brand />
         </div>
@@ -231,13 +227,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Signature />
         </nav>
         <div className="relative shrink-0 space-y-2.5 px-4 pb-6 pt-2">
-          <div className="rounded-2xl border border-white/8 bg-white/[0.05] p-3.5">
-            <div className="mb-2 flex items-center gap-2 text-[11.5px] font-semibold text-gold-light">
+          <button
+            type="button"
+            onClick={() => setRemindersOpen(true)}
+            className="group w-full rounded-2xl border border-white/8 bg-white/[0.05] p-3.5 text-left transition hover:bg-white/[0.09]"
+          >
+            <span className="mb-2 flex items-center gap-2 text-[11.5px] font-semibold text-gold-light">
               <Sparkles size={14} />
               <span>{t("reminder.title")}</span>
-            </div>
-            <p className="text-[12.5px] leading-5 text-white/60">{t("reminder.body")}</p>
-          </div>
+              <ChevronRight size={13} className="ml-auto text-white/35 transition group-hover:translate-x-0.5 group-hover:text-white/70" />
+            </span>
+            <span className="block text-[12.5px] leading-5 text-white/60">{t("reminder.body")}</span>
+          </button>
           <AccountCard />
         </div>
       </aside>
@@ -309,6 +310,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={active ? "page" : undefined}
               className={`flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition ${
                 active ? "text-sage" : "text-ink-muted"
               }`}
@@ -326,6 +328,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setMoreOpen(true)}
+              aria-current={active ? "page" : undefined}
               className={`flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition ${active ? "text-sage" : "text-ink-muted"}`}
             >
               <span className={`grid h-7 w-10 place-items-center rounded-full ${active ? "bg-sage-soft" : ""}`}>
@@ -477,16 +480,13 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
       with hard corners is a menu from 2012.
     */
     <div
-      className={`fixed inset-y-0 left-0 z-[60] flex w-[84%] max-w-[318px] flex-col overflow-hidden rounded-r-[28px] bg-ink-fill p-4 text-white shadow-[18px_0_50px_rgba(20,18,12,0.35)] transition-transform duration-300 ease-out lg:hidden ${
+      className={`app-rail fixed inset-y-0 left-0 z-[60] flex w-[84%] max-w-[318px] flex-col overflow-hidden rounded-r-[28px] p-4 text-white shadow-[18px_0_50px_rgba(10,14,20,0.45)] transition-transform duration-300 ease-out lg:hidden ${
         open ? "translate-x-0" : "-translate-x-full"
       }`}
     >
-      {/* The same warm light the desktop rail has, so the drawer and the sidebar
-          are recognisably the same piece of furniture at two sizes. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_60%_at_0%_0%,rgba(182,137,53,0.2)_0%,rgba(182,137,53,0)_58%)]"
-      />
+      {/* The same material as the desktop rail: `.app-rail` follows the
+          atmosphere, so the drawer and the sidebar stay one piece of furniture
+          at two sizes. */}
       <div className="relative flex items-center justify-between">
         <Brand />
         <button type="button" onClick={onClose} className="grid size-10 place-items-center rounded-xl bg-white/8" aria-label={t("aria.closeNavigation")}>
