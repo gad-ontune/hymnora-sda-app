@@ -20,6 +20,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { PageIntro } from "@/components/page-intro";
 import { RemindersModal } from "@/components/reminders-modal";
 import { SectionHeading } from "@/components/section-heading";
+import { dayKey, dayLabel, parseStart, withinWindow } from "@/lib/calendar";
 import { getEventsData } from "@/lib/data";
 import { authedFetch } from "@/lib/session";
 import { useSession } from "@/lib/session-store";
@@ -33,29 +34,9 @@ type Filter = (typeof filters)[number];
 const SAVED_KEY = "hymnora.savedEvents";
 const REMINDER_KEY = "hymnora.eventReminders";
 const DEFAULT_REMINDERS = { hourBefore: true, whenLive: true };
-const DAY_MS = 86_400_000;
 
-/** A local date key (YYYY-MM-DD), so a calendar day compares to an event. */
-function dayKey(date: Date): string {
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${date.getFullYear()}-${month}-${day}`;
-}
-
-function startOf(event: EventItem): Date | null {
-  if (!event.startsAt) return null;
-  const at = new Date(event.startsAt);
-  return Number.isNaN(at.getTime()) ? null : at;
-}
-
-function dayLabel(key: string): string {
-  const [year, month, day] = key.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString("en-GB", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-  });
-}
+/** The event's start, in the reader's own time zone. */
+const startOf = (event: EventItem) => parseStart(event.startsAt);
 
 export function EventExperience() {
   const session = useSession();
@@ -109,8 +90,6 @@ export function EventExperience() {
   const [today] = useState(() => new Date());
   const [viewMonth, setViewMonth] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
 
-  const weekEnd = useMemo(() => new Date(today.getTime() + 7 * DAY_MS), [today]);
-
   const ordered = useMemo(
     () =>
       [...events].sort(
@@ -159,7 +138,7 @@ export function EventExperience() {
       case "This week":
         return list.filter((event) => {
           const at = startOf(event);
-          return at ? at >= new Date(today.getTime() - DAY_MS) && at <= weekEnd : false;
+          return at ? withinWindow(at, today) : false;
         });
       case "Saved":
         return list.filter((event) => saved.includes(event.id));
@@ -170,7 +149,7 @@ export function EventExperience() {
       default:
         return list.filter((event) => event.category.toLowerCase() === filter.toLowerCase());
     }
-  }, [filter, ordered, saved, selectedDay, today, weekEnd]);
+  }, [filter, ordered, saved, selectedDay, today]);
 
   const visibleEvents = showAll ? filteredEvents : filteredEvents.slice(0, 3);
 
