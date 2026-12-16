@@ -35,7 +35,7 @@ export type { SessionUser };
 
 export type SessionPreferences = {
   language?: string;
-  theme?: "light" | "warm" | "dark" | "sanctuary" | "garden" | "sunset" | "midnight" | "system";
+  theme?: "light" | "warm" | "wool" | "dark" | "sanctuary" | "garden" | "sunset" | "midnight" | "system";
   autoplay?: boolean;
   crossfade?: boolean;
   dataSaver?: boolean;
