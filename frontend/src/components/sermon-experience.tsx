@@ -103,7 +103,7 @@ export function SermonExperience() {
           </div>
           <div className="flex flex-col justify-center bg-ink-fill p-6 text-white sm:p-9">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-light">
-              {featured?.series ?? "Hymnora pulpit"} · Episode 04
+              {featured?.series || "Hymnora pulpit"}
             </p>
             <h2 className="mt-3 font-display text-[36px] font-semibold leading-tight tracking-[-0.04em] sm:text-[48px]">
               {featured?.title ?? "A word for this Sabbath"}
@@ -112,8 +112,9 @@ export function SermonExperience() {
               {featured?.topic} · {featured?.speaker}
             </p>
             <p className="mt-5 max-w-md text-sm leading-6 text-white/68">
-              A conversation about the Sabbath invitation, the courage to rest and the practices that help a home become a
-              place of peace.
+              {featured
+                ? `${featured.topic || featured.language} · ${featured.speaker}. Listen in, then open the transcript and chapters to study it at your own pace.`
+                : "A sermon from the Hymnora collection, with transcript, chapters and Scripture when the record has them."}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
