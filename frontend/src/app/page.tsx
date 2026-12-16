@@ -22,7 +22,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { useHymnora } from "@/components/hymnora-provider";
 import { getHomeData } from "@/lib/data";
 import type { HomeDashboard } from "@/lib/types";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ComponentType } from "react";
 import { imgSrc } from "../lib/image";
 
 const quickLinks = [
@@ -42,7 +42,9 @@ const pathTones = [
   "bg-sage-soft text-sage",
 ];
 
-const pathIcons: Record<string, typeof Headphones> = {
+// Lucide icons are forward-ref components and the local BookIcon is a plain
+// function; the shared shape is the props they accept, not their component type.
+const pathIcons: Record<string, ComponentType<{ size?: number; className?: string; strokeWidth?: number }>> = {
   sunrise: Sunrise,
   book: BookIcon,
   hands: Sparkles,
