@@ -144,28 +144,84 @@
    sage reads as the garden outside the sanctuary; the ink fill is the one
    surface that makes this palette recognisable at a glance. */
 [data-theme="sanctuary"] {
-  --canvas: #f2f1ea;
+  --canvas: #f3f5f7;
   --surface: #ffffff;
-  --surface-soft: #e8e6db;
-  --ink: #1d1c18;
-  --ink-soft: #49463d;
-  --ink-muted: #756f64;
-  --ink-fill: #1f2a44;
-  --line: #e4e1d7;
-  --gold: #b2872f;
-  --gold-light: #e6cd8d;
-  --gold-soft: #f0e6cc;
-  --sage: #4c6456;
-  --sage-soft: #dfe7df;
-  --terracotta: #a64d34;
-  --terracotta-soft: #efddd4;
-  --paper: #f5edd7;
-  --paper-deep: #ecdcba;
+  --surface-soft: #e8edf2;
+  --ink: #16202b;
+  --ink-soft: #43505e;
+  --ink-muted: #6a7685;
+  --ink-fill: #16263d;
+  --line: #dde4ea;
+  --gold: #2f5d8a;
+  --gold-light: #b9cee2;
+  --gold-soft: #e6eef6;
+  --sage: #3f6b5c;
+  --sage-soft: #e2ebe7;
+  --terracotta: #8a5a44;
+  --terracotta-soft: #f0e6e0;
+  --paper: #f3f6f8;
+  --paper-deep: #e6ecf1;
   --white: #ffffff;
-  --shadow-soft: 10px 10px 26px rgba(146, 148, 156, 0.24), -10px -10px 26px rgba(255, 255, 255, 0.95);
-  --shadow-lift: 5px 5px 14px rgba(146, 148, 156, 0.3), -5px -5px 14px rgba(255, 255, 255, 0.95);
-  --shadow-inset: inset 5px 5px 10px rgba(146, 148, 156, 0.22), inset -5px -5px 10px rgba(255, 255, 255, 0.9);
-  --shadow-player: 0 -10px 28px rgba(30, 34, 48, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --shadow-soft: 10px 10px 26px rgba(140, 150, 163, 0.26), -10px -10px 26px rgba(255, 255, 255, 0.98);
+  --shadow-lift: 5px 5px 14px rgba(140, 150, 163, 0.32), -5px -5px 14px rgba(255, 255, 255, 0.98);
+  --shadow-inset: inset 5px 5px 10px rgba(140, 150, 163, 0.22), inset -5px -5px 10px rgba(255, 255, 255, 0.95);
+  --shadow-player: 0 -10px 28px rgba(22, 38, 61, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* ── Wool ──────────────────────────────────────────────────────────────────
+   The all-white atmosphere: no warm hue anywhere. The accents are steel,
+   slate and a cool teal, and the page carries a faint woven texture so the
+   white has a material instead of reading as an empty sheet. */
+[data-theme="wool"] {
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f1f3f5;
+  --ink: #1a1d20;
+  --ink-soft: #464c52;
+  --ink-muted: #788189;
+  --ink-fill: #262b30;
+  --line: #e7eaed;
+  --gold: #4a5b6a;
+  --gold-light: #c3ccd4;
+  --gold-soft: #eef1f4;
+  --sage: #3d5f63;
+  --sage-soft: #e5edee;
+  --terracotta: #5c6672;
+  --terracotta-soft: #eceff2;
+  --paper: #f6f7f8;
+  --paper-deep: #eceff1;
+  --white: #ffffff;
+  --wool-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23w)' opacity='0.055'/%3E%3C/svg%3E");
+  --shadow-soft: 10px 10px 26px rgba(158, 166, 174, 0.28), -10px -10px 26px rgba(255, 255, 255, 1);
+  --shadow-lift: 5px 5px 14px rgba(158, 166, 174, 0.34), -5px -5px 14px rgba(255, 255, 255, 1);
+  --shadow-inset: inset 5px 5px 10px rgba(158, 166, 174, 0.24), inset -5px -5px 10px rgba(255, 255, 255, 0.95);
+  --shadow-player: 0 -10px 28px rgba(30, 36, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* The woven surface: fine fibre noise over a soft thread repeat, only in the
+   wool atmosphere, and never strong enough to compete with the text. */
+[data-theme="wool"] body,
+[data-theme="wool"] .bg-surface,
+[data-theme="wool"] .bg-canvas {
+  background-image:
+    var(--wool-texture),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.012) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.65) 0 1px, transparent 1px 5px);
+}
+
+/* ── The rail ──────────────────────────────────────────────────────────────
+   The one piece of furniture every page shares. It takes its colour from the
+   atmosphere rather than a baked-in warm brown, so Sanctuary gets a navy rail,
+   Garden a forest one, Wool a charcoal one, and so on. */
+.app-rail {
+  background:
+    radial-gradient(120% 75% at 0% 0%, color-mix(in srgb, var(--gold) 20%, transparent) 0%, transparent 55%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ink-fill) 92%, white) 0%,
+      var(--ink-fill) 46%,
+      color-mix(in srgb, var(--ink-fill) 88%, black) 100%
+    );
 }
 
 /* ── Garden ────────────────────────────────────────────────────────────────
