@@ -119,6 +119,8 @@ export function HymnoraProvider({ children }: { children: React.ReactNode }) {
    * a song somebody is four minutes into.
    */
   const loadedIdRef = useRef<string | null>(null);
+  /** False until onReady hands over the real IFrame API object. */
+  const playerReadyRef = useRef(false);
   /** A track asked for before the API script finished loading. */
   const pendingTrackRef = useRef<Track | null>(null);
   // The poll and the state handler need the current queue, track and position
@@ -156,7 +158,7 @@ export function HymnoraProvider({ children }: { children: React.ReactNode }) {
   const load = useCallback((track: Track, autoplay: boolean) => {
     const player = playerRef.current;
     const videoId = youtubeVideoId(track.id);
-    if (!player) {
+    if (!player || !playerReadyRef.current) {
       pendingTrackRef.current = track;
       return;
     }
@@ -187,7 +189,7 @@ export function HymnoraProvider({ children }: { children: React.ReactNode }) {
     setPosition(0);
     setErrorMessage(null);
     const player = playerRef.current;
-    if (!player) {
+    if (!player || !playerReadyRef.current) {
       pendingTrackRef.current = track;
       return;
     }
@@ -229,6 +231,12 @@ export function HymnoraProvider({ children }: { children: React.ReactNode }) {
         playerRef.current = createAudioPlayer(YT, element, "", {
           onReady: (player) => {
             if (disposed) return;
+            // `new YT.Player` returns a placeholder; the object with
+            // loadVideoById/getDuration is the one handed to onReady. Storing
+            // the placeholder is why play did nothing and the progress poll
+            // threw "getDuration is not a function".
+            playerRef.current = player;
+            playerReadyRef.current = true;
             player.setVolume(readVolume());
             setStatus("ready");
             // A track may have been pressed while the script was still loading.
@@ -276,6 +284,7 @@ export function HymnoraProvider({ children }: { children: React.ReactNode }) {
         /* The frame is going away with the document anyway. */
       }
       playerRef.current = null;
+      playerReadyRef.current = false;
       loadedIdRef.current = null;
       host.replaceChildren();
     };
