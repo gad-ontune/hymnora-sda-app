@@ -21,6 +21,14 @@ services:
         value: "true"
       - key: ALLOW_PUBLIC_REGISTRATION
         value: "true"
+      # Load the rest of the Bible library after boot, and poll YouTube in the
+      # same process so new songs and videos persist to the single database.
+      - key: CONTENT_BACKFILL
+        value: "true"
+      - key: JOBS_ENABLED
+        value: "true"
+      - key: YOUTUBE_POLL_INTERVAL_MS
+        value: "21600000"
       - key: CORS_ORIGINS
         sync: false
       - key: API_PUBLIC_URL

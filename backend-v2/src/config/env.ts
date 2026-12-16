@@ -140,6 +140,7 @@ export const env = {
   // YouTube every fifteen minutes without meaning to. The API process never runs
   // jobs; this only affects the dedicated worker.
   jobEnabled: bool("JOBS_ENABLED", false),
+  contentBackfill: bool("CONTENT_BACKFILL", false),
   // Reminder jobs sweep every user; sweeping in slices keeps a big table from
   // producing one enormous transaction.
   jobUserBatchSize: int("JOBS_USER_BATCH_SIZE", 500),
