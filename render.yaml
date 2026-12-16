@@ -1,0 +1,48 @@
+# Render blueprint for the Hymnora SDA API.
+# Apply it from Render → New → Blueprint, then fill the sync:false values.
+services:
+  - type: web
+    name: hymnora-sda-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: backend-v2
+    buildCommand: npm install
+    # Migrate and seed before booting: a fresh instance starts with content.
+    startCommand: npm run migrate && npm run seed && node src/index.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_FILE
+        value: ./data/hymnora.db
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: ALLOW_PUBLIC_REGISTRATION
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: API_PUBLIC_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: SEED_DEMO_PASSWORD
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
+      - key: VAPID_ORIGIN
+        sync: false
+    # Free instances have an ephemeral disk. If the data must survive a
+    # redeploy, move to a paid plan and mount a disk at /var/data:
+    # disk:
+    #   name: hymnora-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
