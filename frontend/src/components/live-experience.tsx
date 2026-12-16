@@ -99,7 +99,6 @@ export function LiveExperience() {
             </div>
             <span className="hidden items-center gap-1.5 rounded-xl border border-white/15 bg-ink-fill/35 px-3 py-2 text-xs text-white/70 backdrop-blur-sm sm:flex"><Captions size={14} /> Captions</span>
             <span className="hidden items-center gap-1.5 rounded-xl border border-white/15 bg-ink-fill/35 px-3 py-2 text-xs text-white/70 backdrop-blur-sm sm:flex"><Volume2 size={14} /> Audio</span>
-            <button type="button" className="grid size-10 place-items-center rounded-xl border border-white/15 bg-ink-fill/35 text-white/70 backdrop-blur-sm transition hover:bg-white/10" aria-label="More options"><Settings2 size={16} /></button>
             <button type="button" onClick={() => setSelected(null)} className="grid size-10 place-items-center rounded-xl border border-white/15 bg-ink-fill/35 text-white/70 backdrop-blur-sm transition hover:bg-white/10" aria-label="Close player"><X size={16} /></button>
           </div>
         </div>
